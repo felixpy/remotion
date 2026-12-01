@@ -6,10 +6,10 @@ const smoothingPoints = 3;
 
 export const smoothen = function (array: number[]) {
 	let lastArray = array;
-	const newArr = [];
 	for (let pass = 0; pass < smoothingPasses; pass++) {
-		const sidePoints = Math.floor(smoothingPoints / 2); // our window is centered so this is both nL and nR
-		const cn = 1 / (2 * sidePoints + 1); // constant
+		const newArr = [];
+		const sidePoints = Math.floor(smoothingPoints / 2);
+		const cn = 1 / (2 * sidePoints + 1);
 		for (let i = 0; i < sidePoints; i++) {
 			newArr[i] = lastArray[i];
 			newArr[lastArray.length - i - 1] = lastArray[lastArray.length - i - 1];
@@ -18,7 +18,7 @@ export const smoothen = function (array: number[]) {
 		for (let i = sidePoints; i < lastArray.length - sidePoints; i++) {
 			let sum = 0;
 			for (let n = -sidePoints; n <= sidePoints; n++) {
-				sum += cn * lastArray[i + n] + n;
+				sum += cn * lastArray[i + n];
 			}
 
 			newArr[i] = sum;
@@ -27,5 +27,5 @@ export const smoothen = function (array: number[]) {
 		lastArray = newArr;
 	}
 
-	return newArr;
+	return lastArray;
 };
